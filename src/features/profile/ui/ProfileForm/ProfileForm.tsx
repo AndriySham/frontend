@@ -13,12 +13,12 @@ import {
   orders,
   user,
 } from '@/features/profile/ui/ProfileForm/icon/ProfileIcon';
+import MenuItem from '@/features/profile/ui/ProfileForm/MenuItem/MenuItem';
 import OrderFormList from '@/features/profile/ui/ProfileForm/OrderFormList/OrderFormList';
 import ProfileFormList from '@/features/profile/ui/ProfileForm/ProfileFormList/ProfileFormList';
 import { useTranslation } from '@/i18n/useTranslation';
 import { selectCurrentUser } from '@/store/slices/userSlice';
 
-import styles from './Profile.module.scss';
 import AddressesList from '@/features/profile/ui/ProfileForm/AddressesList/AddressesList';
 import MyBonuses from '@/features/profile/ui/ProfileForm/ProfileFormList/MyBonuses/MyBonuses';
 
@@ -87,21 +87,22 @@ const ProfileForm = () => {
   const displayName = nameToDisplay || t.account.user;
 
   return (
-    <div className={styles.headerProfile}>
-      <div className={styles.main}>
-        <div className={styles.nameUser}>
+    <div className="mx-[3%]">
+      <div className="flex items-center justify-start px-[39px] gap-[12px] h-[15vh] border-t border-b border-black/40">
+        <div className="mr-[3%] min-w-0 text-[#4d4d4d]">
           <div>{t.account.hello}</div>
-          <span className={styles.user}>{displayName}</span>
+          <span className="block max-w-[300px] text-black text-[32px] font-bold truncate">
+            {displayName}
+          </span>
         </div>
         {listMain.map((value) => (
-          <div
+          <MenuItem
             key={value.id}
-            className={activeMenuId === value.id ? styles.listItemMainActive : styles.listItemMain}
+            icon={value.icon}
+            name={value.name}
+            isActive={activeMenuId === value.id}
             onClick={() => handleMenuClick(value.id)}
-          >
-            {value.icon}
-            {value.name}
-          </div>
+          />
         ))}
       </div>
       {tabMenuContent[activeTab]}
