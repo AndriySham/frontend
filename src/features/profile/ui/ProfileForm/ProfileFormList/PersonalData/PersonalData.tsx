@@ -1,6 +1,7 @@
 'use client';
 
 import { skipToken } from '@reduxjs/toolkit/query';
+import Image from 'next/image';
 import { useState } from 'react';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
@@ -68,7 +69,19 @@ function PersonalDataForm({ profile, userId }: { profile: ProfileData; userId: n
     <>
       <form onSubmit={handleSubmit} className="max-w-[846px]">
         <div className="flex flex-col gap-[26px] max-w-[846px] bg-[#FAFAFA] rounded-lg p-[21px]">
-          <p className="font-heading text-[20px] font-normal mb-0">{t.profile.personalDataTitle}</p>
+          <div className="flex items-center gap-[14px]">
+            <p className="font-heading text-[20px] font-normal mb-0">
+              {t.profile.personalDataTitle}
+            </p>
+            <button
+              type="button"
+              aria-label={t.profile.personalDataTitle}
+              disabled
+              className="opacity-40 cursor-not-allowed"
+            >
+              <Image src="/images/catalog/Edit.svg" alt="" width={24} height={24} />
+            </button>
+          </div>
 
           <div className="flex gap-[20px]">
             <FormInput
@@ -133,7 +146,17 @@ function PersonalDataForm({ profile, userId }: { profile: ProfileData; userId: n
         </div>
 
         <div className="flex flex-col gap-[26px] max-w-[846px] rounded-lg p-[22px] pb-[18px] mt-[24px]">
-          <p className="font-heading text-[20px] font-normal mb-0">{t.profile.sizes}</p>
+          <div className="flex items-center gap-[14px]">
+            <p className="font-heading text-[20px] font-normal mb-0">{t.profile.sizes}</p>
+            <button
+              type="button"
+              aria-label={t.profile.sizes}
+              disabled
+              className="opacity-40 cursor-not-allowed"
+            >
+              <Image src="/images/catalog/Edit.svg" alt="" width={24} height={24} />
+            </button>
+          </div>
 
           <div className="flex gap-[20px]">
             <FormInput
@@ -156,7 +179,17 @@ function PersonalDataForm({ profile, userId }: { profile: ProfileData; userId: n
         </div>
 
         <div className="flex flex-col gap-[26px] max-w-[846px] rounded-lg p-[22px]">
-          <p className="font-heading text-[20px] font-normal mb-0">{t.profile.accountDetails}</p>
+          <div className="flex items-center gap-[14px]">
+            <p className="font-heading text-[20px] font-normal mb-0">{t.profile.accountDetails}</p>
+            <button
+              type="button"
+              aria-label={t.profile.accountDetails}
+              disabled
+              className="opacity-40 cursor-not-allowed"
+            >
+              <Image src="/images/catalog/Edit.svg" alt="" width={24} height={24} />
+            </button>
+          </div>
 
           <div className="flex gap-[20px]">
             <FormInput

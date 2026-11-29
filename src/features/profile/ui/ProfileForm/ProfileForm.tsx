@@ -5,7 +5,6 @@ import { ReactNode, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
-import { useSessionEmail } from '@/features/auth/hooks/useSessionEmail';
 import {
   bell,
   exit,
@@ -27,7 +26,6 @@ type MenuId = 'profile' | 'bonuses' | 'orders' | 'addresses' | 'notifications' |
 const ProfileForm = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const { email: hookEmail } = useSessionEmail();
   const { logoutUser } = useAuth();
   const currentUser = useSelector(selectCurrentUser);
 
@@ -63,37 +61,24 @@ const ProfileForm = () => {
     setActiveTab(id);
   }
 
-  let nameToDisplay = '';
+  let displayName = '';
 
-  // 1. Сначала ищем данные во вложенном объекте user (для Google)
-  if (currentUser && typeof currentUser === 'object' && 'user' in currentUser) {
-    const nestedUser = currentUser.user as Record<string, unknown> | null;
-    if (nestedUser && typeof nestedUser === 'object') {
-      const googleName = typeof nestedUser.username === 'string' ? nestedUser.username : '';
-      const googleFirstName =
-        typeof nestedUser.first_name === 'string' ? nestedUser.first_name : '';
-      const googleEmail = typeof nestedUser.email === 'string' ? nestedUser.email : '';
+  if (currentUser && typeof currentUser === 'object') {
+    const profile = currentUser as unknown as Record<string, unknown>;
+    const firstName = typeof profile.first_name === 'string' ? profile.first_name : '';
+    const lastName = typeof profile.last_name === 'string' ? profile.last_name : '';
 
-      nameToDisplay = googleFirstName || googleName || googleEmail.split('@')[0] || '';
-    }
+    displayName = [firstName, lastName].filter(Boolean).join(' ');
   }
-
-  // 2. Если в Redux ничего не нашлось, падаем на стандартный email из хука (для обычной почты)
-  if (!nameToDisplay && typeof hookEmail === 'string' && hookEmail) {
-    nameToDisplay = hookEmail.split('@')[0];
-  }
-
-  // 3. Если вообще всё пусто, берем заглушку из локализации
-  const displayName = nameToDisplay || t.account.user;
 
   return (
     <div className="mx-[3%]">
       <div className="flex items-center justify-start px-[39px] gap-[12px] h-[15vh] border-t border-b border-black/40">
-        <div className="mr-[3%] min-w-0 text-[#4d4d4d]">
+        <div className="mr-[3%] w-[216px] text-[#4d4d4d]">
           <div>{t.account.hello}</div>
-          <span className="block max-w-[300px] text-black text-[32px] font-bold truncate">
-            {displayName}
-          </span>
+          {displayName && (
+            <span className="block text-black text-[32px] font-bold truncate">{displayName}</span>
+          )}
         </div>
         {listMain.map((value) => (
           <MenuItem
