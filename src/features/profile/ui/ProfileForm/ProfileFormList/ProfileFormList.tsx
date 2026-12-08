@@ -11,12 +11,7 @@ import MyPromocodes from '@/features/profile/ui/ProfileForm/ProfileFormList/MyPr
 import { useTranslation } from '@/i18n/useTranslation';
 
 type Tab =
-  | 'return'
-  | 'myPromocodes'
-  | 'personalData'
-  | 'myPurchases'
-  | 'changePassword'
-  | 'myBonuses';
+  'return' | 'myPromocodes' | 'personalData' | 'myPurchases' | 'changePassword' | 'myBonuses';
 
 const ProfileFormList = () => {
   const { t } = useTranslation();
@@ -47,12 +42,14 @@ const ProfileFormList = () => {
   return (
     <>
       <div className="flex min-h-[50vh] mt-10">
-        <div className="flex flex-col  gap-6 mr-25">
+        <div className="flex flex-col gap-[32px] w-[25%]">
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              className={`rounded-lg p-2 transition-colors ${
-                activeTab === tab.id ? 'bg-black text-white' : 'bg-gray-200 hover:bg-gray-300'
+              className={`font-heading text-[16px] font-normal text-center w-[197px] rounded-lg px-0 py-[12px] transition-colors ${
+                activeTab === tab.id
+                  ? 'bg-black text-white'
+                  : 'bg-[#fafafa] text-[#4d4d4d] hover:bg-gray-300'
               }`}
               onClick={() => setActiveTab(tab.id)}
             >
