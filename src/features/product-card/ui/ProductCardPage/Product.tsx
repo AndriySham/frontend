@@ -440,7 +440,7 @@ export default function Product() {
 
       <ProductReviews 
         productImage={showcaseImages.main.front.src}
-        productBrand={brand?.name || ''}
+        productBrand={brand?.name ?? ''}
         productName={product.name}
         productSize={selectedSizeName}
         productCode={selectedVariant?.sku || String(product.id)}
