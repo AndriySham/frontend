@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Poppins } from 'next/font/google';
 
-import LeaveReviewModalContent from './LeaveReviewModalContent';
+import LeaveReviewModalContent from '@/features/reviews/ui/LeaveReviewModal/LeaveReviewModalContent';
 
 const poppins = Poppins({
   subsets: ['latin', 'latin-ext'],

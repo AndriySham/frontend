@@ -1,4 +1,6 @@
-import type { UploadedFile } from '../../model/types';
+import Image from 'next/image';
+
+import type { UploadedFile } from '@/features/reviews/model/types';
 
 type ReviewMediaPreviewProps = {
   mediaType: 'image' | 'video';
@@ -22,10 +24,12 @@ export default function ReviewMediaPreview({ mediaType, files, title }: ReviewMe
             className="h-[102px] w-[102px] border border-gray rounded-sm overflow-hidden"
           >
             {mediaType === 'image' ? (
-              // eslint-disable-next-line @next/next/no-img-element -- blob URL for local image preview
-              <img
+              <Image
                 src={uploadedFile.url}
                 alt={uploadedFile.file.name}
+                width={102}
+                height={102}
+                unoptimized
                 className="h-full w-full object-cover"
               />
             ) : (

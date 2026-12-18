@@ -5,24 +5,26 @@ import { faStar as emptyStar } from '@fortawesome/free-regular-svg-icons';
 import { faStar as filledStar } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
+import {
+  MAX_COMMENT_LENGTH,
+  MAX_PHOTOS,
+  MAX_PHOTO_SIZE,
+  PHOTO_ACCEPT,
+  PHOTO_ALLOWED_TYPES,
+  MAX_VIDEOS,
+  MAX_VIDEO_SIZE,
+  VIDEO_ACCEPT,
+  VIDEO_ALLOWED_TYPES,
+} from '@/features/reviews/config/reviewConfig';
+
+import { createPhraseRegex, isPhraseSelected } from '@/features/reviews/lib/reviewPhraseUtils';
+
 import { formatMessage, useTranslation } from '@/i18n/useTranslation';
 import RatingStars from '@/features/reviews/ui/RatingStars/RatingStars';
 import FileUpload from '@/features/reviews/ui/FileUpload/FileUpload';
 import ReviewMediaPreview from '@/features/reviews/ui/ReviewMediaPreview/ReviewMediaPreview';
 
-import type { UploadedFile } from '../../model/types';
-
-const MAX_COMMENT_LENGTH = 200;
-
-const MAX_PHOTOS = 5;
-const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
-const PHOTO_ACCEPT = 'image/jpeg, image/png';
-const PHOTO_ALLOWED_TYPES = ['image/jpeg', 'image/png'];
-
-const MAX_VIDEOS = 5;
-const MAX_VIDEO_SIZE = 5 * 1024 * 1024;
-const VIDEO_ACCEPT = 'video/mp4, video/x-msvideo';
-const VIDEO_ALLOWED_TYPES = ['video/mp4', 'video/x-msvideo', 'video/avi'];
+import type { UploadedFile } from '@/features/reviews/model/types';
 
 type LeaveReviewModalContentProps = {
   onClose: () => void;
@@ -86,8 +88,7 @@ export default function LeaveReviewModalContent({
 
   const handleQuickReviewClick = (phrase: string) => {
     setComment((prevComment) => {
-      const escapedPhrase = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const phraseRegex = new RegExp(`(^|\\s)${escapedPhrase}(?=$|\\s|[,;:])`);
+      const phraseRegex = createPhraseRegex(phrase);
       const isSelected = phraseRegex.test(prevComment);
 
       if (isSelected) {
@@ -98,12 +99,6 @@ export default function LeaveReviewModalContent({
       }
       return prevComment ? `${prevComment} ${phrase}` : phrase;
     });
-  };
-
-  const isPhraseSelected = (comment: string, phrase: string) => {
-    const escapedPhrase = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const phraseRegex = new RegExp(`(^|\\s)${escapedPhrase}(?=$|\\s|[,;:])`);
-    return phraseRegex.test(comment);
   };
 
   const canAddPhrase = (comment: string, phrase: string) => {
@@ -184,7 +179,7 @@ export default function LeaveReviewModalContent({
 
           {/* Submission date */}
           {reviewStatus === 'submitted' && submittedAt && (
-            <p className="mb-0 text-base font-normal leading-1.2 text-dark">
+            <p className="mb-0 text-base font-normal leading-[1.2] text-dark">
               {submittedAt.toLocaleDateString(locale === 'uk' ? 'uk-UA' : 'en-US')}
             </p>
           )}

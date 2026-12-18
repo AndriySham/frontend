@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 
-import type { UploadedFile } from '../../model/types';
+import type { UploadedFile } from '@/features/reviews/model/types';
 
 type FileUploadProps = {
   mediaType: 'image' | 'video';
@@ -71,6 +71,10 @@ export default function FileUpload({
     addFiles(selectedFiles);
   };
 
+  const handleRemoveFile = (fileId: string) => {
+    onFilesChange(files.filter((file) => file.id !== fileId));
+  };
+
   return (
     <div
       onDragOver={handleDragOver}
@@ -99,10 +103,12 @@ export default function FileUpload({
               className="relative w-[102px] h-[102px] border border-gray rounded-sm overflow-hidden"
             >
               {mediaType === 'image' ? (
-                /* eslint-disable-next-line @next/next/no-img-element -- blob URL for local image preview */
-                <img
+                <Image
                   src={uploadedFile.url}
                   alt={uploadedFile.file.name}
+                  width={102}
+                  height={102}
+                  unoptimized
                   className="h-full w-full object-cover"
                 />
               ) : (
@@ -111,11 +117,9 @@ export default function FileUpload({
 
               <button
                 type="button"
-                onClick={() => {
-                  onFilesChange(files.filter((file) => file.id !== uploadedFile.id));
-                }}
+                onClick={() => handleRemoveFile(uploadedFile.id)}
                 className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center 
-                    rounded-full bg-dark/50 cursor-pointer backdrop-blur-[4px] hover:bg-dark/70"
+                    rounded-full bg-dark/50 cursor-pointer backdrop-blur-xs hover:bg-dark/70"
               >
                 <Image src="/icons/delete.svg" alt="Remove file" width={16} height={16} />
               </button>
