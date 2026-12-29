@@ -1,7 +1,7 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { ReactNode, useMemo, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { ReactNode, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
@@ -11,6 +11,7 @@ import {
   location,
   orders,
   user,
+  heart,
 } from '@/features/profile/ui/ProfileForm/icon/ProfileIcon';
 import MenuItem from '@/features/profile/ui/ProfileForm/MenuItem/MenuItem';
 import OrderFormList from '@/features/profile/ui/ProfileForm/OrderFormList/OrderFormList';
@@ -21,27 +22,39 @@ import { selectCurrentUser } from '@/store/slices/userSlice';
 import AddressesList from '@/features/profile/ui/ProfileForm/AddressesList/AddressesList';
 import MyBonuses from '@/features/profile/ui/ProfileForm/ProfileFormList/MyBonuses/MyBonuses';
 
-type MenuId = 'profile' | 'bonuses' | 'orders' | 'addresses' | 'notifications' | 'out';
+type MenuId = 'profile' | 'favorites' | 'orders' | 'addresses' | 'notifications' | 'out';
 
 const ProfileForm = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { logoutUser } = useAuth();
   const currentUser = useSelector(selectCurrentUser);
 
   const tabMenuContent: Record<string, ReactNode> = {
     profile: <ProfileFormList />,
+    favorites: <div>Favorites</div>,
     orders: <OrderFormList />,
     addresses: <AddressesList />,
     bonuses: <MyBonuses />,
   };
 
-  const [activeTab, setActiveTab] = useState<MenuId>('profile');
-  const [activeMenuId, setActiveMenuId] = useState<MenuId>('profile');
+  const requestedTab = searchParams.get('tab');
+
+  const activeTab: MenuId =
+    requestedTab === 'favorites' ||
+    requestedTab === 'orders' ||
+    requestedTab === 'addresses' ||
+    requestedTab === 'notifications'
+      ? requestedTab
+      : 'profile';
+  const activeMenuId = activeTab;
 
   const listMain = useMemo(
     () => [
       { id: 'profile' as MenuId, name: t.account.profile, icon: user },
+      { id: 'favorites' as MenuId, name: t.account.wishlist, icon: heart },
       { id: 'orders' as MenuId, name: t.account.myOrders, icon: orders },
       { id: 'addresses' as MenuId, name: t.account.addresses, icon: location },
       { id: 'notifications' as MenuId, name: t.account.notifications, icon: bell },
@@ -57,8 +70,9 @@ const ProfileForm = () => {
       return;
     }
 
-    setActiveMenuId(id);
-    setActiveTab(id);
+    router.push(id === 'profile' ? pathname : `${pathname}?tab=${id}`, {
+      scroll: false,
+    });
   }
 
   const firstName = currentUser?.first_name?.trim() ?? '';
